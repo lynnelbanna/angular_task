@@ -1,0 +1,39 @@
+<div class="card search-skills-card">
+  <!-- Header -->
+  <div class="search-skills-header">
+    <h3 class="search-skills-title">Search by Skills</h3>
+  </div>
+
+  <!-- Input + Button -->
+  <div class="search-input-wrapper">
+    <input
+      class="input search-input"
+      type="text"
+      placeholder="Type a skill and click Add (e.g., Angular, TypeScript, React...)"
+      [(ngModel)]="skillInput"
+      (keyup.enter)="addSkill()"
+    />
+    <button
+  type="button"
+  class="search-btn"
+  (click)="addSkill()"
+>
+  🔍 Search
+</button>
+
+  </div>
+
+  <!-- Selected Skills -->
+  <div class="chips selected-skills-container" *ngIf="selectedSkills.length > 0">
+    <span class="chip search-skill-tag" *ngFor="let skill of selectedSkills">
+      {{ skill }}
+      <button
+        class="chip-x remove-icon"
+        type="button"
+        (click)="removeSkill(skill)"
+      >
+        ×
+      </button>
+    </span>
+  </div>
+</div>

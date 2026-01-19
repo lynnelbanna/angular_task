@@ -1,0 +1,293 @@
+/* Search by Skills Section */
+.search-skills-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.search-skills-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a202c;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.search-skills-title::before {
+  content: '🔍';
+  font-size: 26px;
+  filter: grayscale(0%);
+}
+
+.search-description {
+  font-size: 14px;
+  color: #718096;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+/* Search Input Wrapper */
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f7fafc;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.search-input-wrapper:focus-within {
+  background: white;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.search-input-wrapper::before {
+  content: '🎯';
+  font-size: 20px;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.search-input-wrapper input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  color: #1a202c;
+  outline: none;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.search-input-wrapper input::placeholder {
+  color: #a0aec0;
+  font-weight: 400;
+}
+
+/* Add Button */
+.search-add-btn {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+  flex-shrink: 0;
+}
+
+.search-add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.search-add-btn:active {
+  transform: translateY(0);
+}
+
+.search-add-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Selected Skills Container */
+.selected-skills-container {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 60px;
+  padding: 16px;
+  background: linear-gradient(135deg, #667eea08 0%, #764ba208 100%);
+  border-radius: 12px;
+  border: 2px dashed #e2e8f0;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.selected-skills-container:empty::before {
+  content: 'No skills selected yet. Type a skill above and click Add to search.';
+  color: #a0aec0;
+  font-size: 14px;
+  font-style: italic;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 80%;
+}
+
+.selected-skills-container:not(:empty) {
+  border-color: #667eea40;
+  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+  border-style: solid;
+}
+
+/* Selected Skills Label */
+.selected-skills-label {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5a67d8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.selected-skills-label::before {
+  content: '✓';
+  font-size: 16px;
+}
+
+/* Search Skill Tags */
+.search-skill-tag {
+  padding: 10px 18px;
+  background: white;
+  border: 2px solid #667eea;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5a67d8;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+  cursor: default;
+}
+
+.search-skill-tag:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.25);
+  border-color: #5a67d8;
+}
+
+.search-skill-tag .remove-icon {
+  cursor: pointer;
+  font-weight: 700;
+  opacity: 0.6;
+  transition: all 0.2s ease;
+  font-size: 18px;
+  line-height: 1;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.search-skill-tag .remove-icon:hover {
+  opacity: 1;
+  color: #fc8181;
+  background: rgba(252, 129, 129, 0.1);
+  transform: scale(1.1);
+}
+
+/* Clear All Button */
+.clear-all-btn {
+  padding: 8px 16px;
+  background: transparent;
+  color: #718096;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.clear-all-btn:hover {
+  background: #f7fafc;
+  border-color: #cbd5e0;
+  color: #4a5568;
+}
+
+/* Search Results Info */
+.search-results-info {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #48bb7810 0%, #38a16910 100%);
+  border-left: 4px solid #48bb78;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #2d3748;
+  font-weight: 500;
+}
+
+.search-results-info strong {
+  color: #38a169;
+  font-weight: 700;
+}
+
+/* No Results State */
+.no-results {
+  margin-top: 20px;
+  padding: 16px;
+  background: #fff5f5;
+  border-left: 4px solid #fc8181;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #c53030;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .search-input-wrapper {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .search-add-btn {
+    width: 100%;
+  }
+  
+  .search-skills-title {
+    font-size: 20px;
+  }
+  
+  .selected-skills-container:empty::before {
+    font-size: 13px;
+    width: 90%;
+  }
+}
+
+.search-btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  background: #2563eb; /* blue */
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.search-btn:hover {
+  background: #1e40af;
+  transform: translateY(-1px);
+}
+
+.search-btn:active {
+  transform: translateY(0);
+}

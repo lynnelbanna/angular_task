@@ -1,0 +1,33 @@
+<div class="list-head">
+  <h3>Employees</h3>
+  <span class="meta">{{ employees.length }} total</span>
+</div>
+
+<div class="empty" *ngIf="employees.length === 0">
+  No employees yet. Add one above 👆
+</div>
+
+<div class="cards" *ngIf="employees.length > 0">
+  <div class="emp-card" *ngFor="let e of employees">
+    <div class="emp-top">
+      <div class="avatar" [attr.data-name]="e.name">
+        {{ (e.name || '?').slice(0,1).toUpperCase() }}
+      </div>
+
+      <div class="info">
+        <div class="name-row">
+          <div class="name">{{ e.name }}</div>
+          <span class="small">{{ (e.skills?.length || 0) }} skills</span>
+        </div>
+
+        <div class="skills" *ngIf="e.skills?.length">
+          <span class="skill" *ngFor="let s of e.skills">{{ s }}</span>
+        </div>
+      </div>
+
+      <button class="btn-del" type="button" (click)="onDelete(e.id)">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>

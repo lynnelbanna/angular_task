@@ -1,0 +1,80 @@
+<!-- Dashboard Page -->
+<div class="container page">
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">SV</div>
+      <div class="brand-text">
+        <div class="brand-title">Employee Skills Dashboard</div>
+        <div class="brand-sub">Manage employees • skills • search</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+<div class="toast-container" *ngIf="showToast">
+  <div class="toast" [class.toast-success]="toastType === 'success'" [class.toast-error]="toastType === 'error'">
+    <div class="toast-icon">
+      <span *ngIf="toastType === 'success'">✓</span>
+      <span *ngIf="toastType === 'error'">✕</span>
+    </div>
+    <div class="toast-content">
+      <div class="toast-title">{{ toastType === 'success' ? 'Success!' : 'Error!' }}</div>
+      <div class="toast-message">{{ toastMessage }}</div>
+    </div>
+    <button class="toast-close" (click)="closeToast()">×</button>
+  </div>
+</div>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Total Employees</div>
+      <div class="stat-value">{{ totalEmployees }}</div>
+      <div class="stat-hint">All employees stored locally</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Unique Skills</div>
+      <div class="stat-value">{{ uniqueSkillsCount }}</div>
+      <div class="stat-hint">Across all employee profiles</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Avg Skills / Employee</div>
+      <div class="stat-value">{{ averageSkills }}</div>
+      <div class="stat-hint">More skills → better matches</div>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <div class="section-gap">
+
+    <!-- Add Employee Card -->
+    <div class="card card-pad">
+      <app-employee-form></app-employee-form>
+    </div>
+
+    <div class="section-sep"></div>
+
+    <!-- Skill Search Card -->
+    <div class="card card-pad">
+      <app-skill-search
+        [employees]="employees"
+        (searchChange)="onSearchChange($event)">
+      </app-skill-search>
+    </div>
+
+    <div class="section-sep"></div>
+
+    <!-- Employee List Card -->
+    <div class="card card-pad">
+      <app-employee-list
+        [employees]="results"
+        (delete)="onDeleteEmployee($event)">
+      </app-employee-list>
+    </div>
+
+  </div>
+</div>

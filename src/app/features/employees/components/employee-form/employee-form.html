@@ -1,0 +1,74 @@
+<div class="form-wrap">
+  <div class="form-head">
+    <h2>Add Employee</h2>
+    <p>Add a name, then add skills as tags. Click “Save Employee” when ready.</p>
+  </div>
+
+  <!-- NAME -->
+  <div class="field">
+    <label class="label" for="empName">Name</label>
+
+    <div class="input-shell">
+      <span class="icon" aria-hidden="true">
+        <!-- user icon -->
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 12c2.8 0 5-2.2 5-5s-2.2-5-5-5-5 2.2-5 5 2.2 5 5 5Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"
+          />
+        </svg>
+      </span>
+
+      <input
+        id="empName"
+        class="input"
+        type="text"
+        placeholder="e.g., Sarah Ali"
+        [(ngModel)]="name"
+      />
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="field">
+    <label class="label">Skills</label>
+
+    <div class="input-shell">
+      <span class="icon" aria-hidden="true">
+        <!-- sparkles icon -->
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 2l1.2 4.1L17 7.3l-3.8 1.2L12 12l-1.2-3.5L7 7.3l3.8-1.2L12 2Zm7 7l.7 2.2L22 12l-2.3.8L19 15l-.7-2.2L16 12l2.3-.8L19 9Zm-14 4l.7 2.2L8 16l-2.3.8L5 19l-.7-2.2L2 16l2.3-.8L5 13Z"
+          />
+        </svg>
+      </span>
+
+      <input
+        class="input"
+        type="text"
+        placeholder="Type a skill and press Enter (e.g., Angular)"
+        [(ngModel)]="skillInput"
+        (keydown.enter)="$event.preventDefault(); addSkillFromInput()"
+      />
+
+      <button class="btn-ghost" type="button" (click)="addSkillFromInput()">
+        Add
+      </button>
+    </div>
+
+    <!-- TAGS / PILLS -->
+    <div class="tags" *ngIf="skills.length > 0">
+      <span class="tag" *ngFor="let s of skills">
+        {{ s }}
+        <button type="button" class="tag-x" (click)="removeSkill(s)">×</button>
+      </span>
+    </div>
+  </div>
+
+  <!-- ERROR -->
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <!-- ACTION -->
+  <button class="btn-primary" type="button" (click)="submit()">
+    Save Employee
+  </button>
+</div>

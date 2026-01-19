@@ -1,0 +1,172 @@
+.form-wrap{
+  display: grid;
+  gap: 16px;
+}
+
+.form-head h2{
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+.form-head p{
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.field label{
+  display: block;
+  font-size: 13px;
+  color: #475569;
+  margin: 10px 0 6px;
+  font-weight: 600;
+}
+
+/* input with icon */
+.input-shell{
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #fff;
+  transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+.input-shell:hover{
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 22px rgba(2,6,23,.06);
+  transform: translateY(-1px);
+}
+
+.input-shell:focus-within{
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 4px rgba(59,130,246,.16);
+}
+
+.icon{
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.icon svg{
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  opacity: .9;
+}
+
+.input-shell input{
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+  padding: 6px 4px;
+}
+
+.input-shell input::placeholder{
+  color: #94a3b8;
+}
+
+/* buttons */
+.btn-primary{
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #0f172a;
+  color: #fff;
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+
+.btn-primary:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(2,6,23,.18);
+}
+
+.btn-primary:active{
+  transform: translateY(0);
+  opacity: .9;
+}
+
+.btn-ghost{
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #0f172a;
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .12s ease, transform .12s ease, border-color .12s ease;
+}
+
+.btn-ghost:hover{
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+.btn-ghost:active{
+  transform: translateY(0);
+}
+
+/* tags / pills */
+.tags{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+}
+
+.tag{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+  font-weight: 700;
+  font-size: 13px;
+  color: #0f172a;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+
+.tag:hover{
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 16px rgba(2,6,23,.08);
+  transform: translateY(-1px);
+}
+
+.tag-x{
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  line-height: 1;
+  transition: background .12s ease, transform .12s ease, border-color .12s ease;
+}
+
+.tag-x:hover{
+  background: #fee2e2;
+  border-color: #fecaca;
+  transform: scale(1.05);
+}
